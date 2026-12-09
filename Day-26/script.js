@@ -12,7 +12,7 @@ function getWelcomeMessage(nickname) {
 function handleWelcomeSubmit(event) {
   event.preventDefault();
 
-  console.log("this is for teh TESTS.md file");
+  console.log("this is for the TESTS.md file");
 
   const nickname = nicknameInput.value.trim();
 

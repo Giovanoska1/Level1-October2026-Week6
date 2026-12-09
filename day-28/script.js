@@ -1,43 +1,46 @@
-const searchForm = document.querySelector("#search-form");
-const searchInput = document.querySelector("#search-input");
+// Day 27 TODO: create three fictional activity titles in an array.
+const activityTitles = ["Reading circle", "Music Studio", "Garden Club"];
+
+// Select the list and status elements.
 const activityList = document.querySelector("#activity-list");
 const resultStatus = document.querySelector("#result-status");
-const activities = [
-  { title: "Reading circle", topic: "Cosmetics", minutes: 45 },
-  { title: "Drawing studio", topic: "BestDay", minutes: 60 },
-  { title: "Garden club", topic: "Groceries", minutes: 30 },
-];
 
-function findActivities(items, query) {
-  const normalizedQuery = query.trim().toLowerCase();
-  const matches = [];
+// First we select the button in JS
+const addActivityCta = document.getElementById("add-activity");
 
-  for (const activity of items) {
-    if (activity.title.toLowerCase().includes(normalizedQuery)) {
-      matches.push(activity);
-    }
-  }
-
-  return matches;
-}
-
-function renderActivities(items) {
+// Define/create renderTitles(items), clearing before a for...of loop.
+function renderTitles(items) {
   activityList.replaceChildren();
 
-  for (const activity of items) {
+  // Create each list item, set textContent, append it, and update the count.
+  for(const title of activityTitles) {
     const listItem = document.createElement("li");
-    listItem.textContent = activity.title + " — " + activity.topic + ", " + activity.minutes + " minutes";
+    listItem.textContent = title;
     activityList.append(listItem);
   }
 
-  resultStatus.textContent = "Activities found: " + items.length;
+  // Update count
+  resultStatus.textContent = items.length + " activities shown.";
 }
 
-function handleSearchSubmit(event) {
-  event.preventDefault();
-  const matches = findActivities(activities, searchInput.value);
-  renderActivities(matches);
+// Render and check a repeated render. No completed answer is supplied.
+renderTitles(activityTitles);
+
+// read/observe length and the first item; push a fourth title once.
+activityTitles.push("Drawing Studio");
+
+// Render the list again
+renderTitles(activityTitles);
+
+// HandleAddActivity function
+function handleAddActivity() {
+  const newActivity = "New Activity fixed";
+
+  activityTitles.push(newActivity);
+
+  renderTitles(activityTitles);
 }
 
-searchForm.addEventListener("submit", handleSearchSubmit);
-renderActivities(activities);
+// Set up the event listener
+addActivityCta.addEventListener("click", handleAddActivity);
+console.log ("testing");
