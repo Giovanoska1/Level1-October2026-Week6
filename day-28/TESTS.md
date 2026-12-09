@@ -1,6 +1,6 @@
 # Day 27: test record
 
-**Browser/version:** Goolge Chrome
+**Browser/version:** Google Chrome
 
 **Date:** 12/8/2026
 
@@ -20,4 +20,4 @@ Run the page in a browser. Replace every “Not yet tested” with what you actu
 
 ## One finding
 
-I added a console.log in js to check any errors in the browser Leave unresolved issues visible I typed a console.log to answer a test required,   I left unresolved the call renderTitles again because the add activity button keeps adding duplicated titles.
+I added a console.log in js to check any errors in the browser. I Left unresolved issues visible I typed a console.log to answer a test required,   I left unresolved the call renderTitles again because the add activity button keeps adding duplicated titles.
