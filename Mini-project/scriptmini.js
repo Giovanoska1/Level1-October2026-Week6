@@ -1,3 +1,4 @@
+console.log("Activity.title");
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 const activityList = document.querySelector("#activity-list");
@@ -5,7 +6,7 @@ const resultStatus = document.querySelector("#result-status");
 const activities = [
   { title: "Reading circle", topic: "Cosmetics", minutes: 15 },
   { title: "Days are lucky ones", topic: "BestDay", minutes: 20 },
-  { title: "Day counter", topic: "time", minutes: 5 },
+  { title: "Day counter", topic: "time", minutes: 10 },
 ];
 
 function findActivities(items, query) {
